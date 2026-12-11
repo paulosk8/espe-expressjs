@@ -13,8 +13,13 @@ const findByAppointment = (appointmentId) =>
 const findBySpecialty = (specialtyId, fields = "-__v") =>
   Review.find({ specialty: specialtyId }).sort({ createdAt: -1 }).select(fields);
 
+// Al borrar una especialidad se borran sus reseñas (no quedan huérfanas)
+const deleteBySpecialty = (specialtyId) =>
+  Review.deleteMany({ specialty: specialtyId });
+
 module.exports = {
   create,
   findByAppointment,
   findBySpecialty,
+  deleteBySpecialty,
 };
