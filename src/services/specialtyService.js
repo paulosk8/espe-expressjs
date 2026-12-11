@@ -13,11 +13,24 @@ const UPDATABLE_FIELDS = [
   "label",
 ];
 
+// 400 si el área no está en el enum del modelo (evita respuestas vacías engañosas)
+const checkArea = (area) => {
+  if (area !== undefined && !specialtyRepository.isValidArea(area)) {
+    throw Object.assign(
+      new Error(
+        `El área ${area} no es válida. Valores permitidos: ${specialtyRepository.AREAS.join(", ")}`,
+      ),
+      { statusCode: 400 },
+    );
+  }
+};
+
 const createSpecialtyService = async (data) => {
   return await specialtyRepository.create(data);
 };
 
 const listSpecialtiesService = async ({ q, area } = {}) => {
+  checkArea(area);
   // El repositorio escapa q antes de usarlo como regex
   return await specialtyRepository.search({ name: q, area });
 };
@@ -50,6 +63,7 @@ const deleteSpecialtyService = async (id) => {
 };
 
 const deleteByAreaService = async (area) => {
+  checkArea(area);
   return specialtyRepository.deleteByArea(area);
 };
 

@@ -7,6 +7,10 @@ const Specialty = require("../models/specialty");
 // Escapa los caracteres especiales para buscar el texto literal (evita 500 con "(" y ReDoS)
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+// Áreas válidas: se leen del enum del modelo para no repetir la lista
+const AREAS = Specialty.schema.path("area").enumValues;
+const isValidArea = (area) => AREAS.includes(area);
+
 const create = (data) => Specialty.create(data);
 
 // Búsqueda por nombre (regex sin mayúsculas) y área, con proyección
@@ -54,6 +58,8 @@ const deleteById = (id) => Specialty.findByIdAndDelete(id);
 const deleteByArea = (area) => Specialty.deleteMany({ area });
 
 module.exports = {
+  AREAS,
+  isValidArea,
   create,
   search,
   findById,
