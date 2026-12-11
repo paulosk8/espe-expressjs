@@ -1,26 +1,20 @@
-const { PrismaClient } = require("@prisma/client");
-const { PrismaPg } = require("@prisma/adapter-pg");
-
-const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
-const prisma = new PrismaClient({ adapter });
+const userRepository = require("../repositories/userRepository");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
 const registerUser = async (email, password, name) => {
   const hashedPassword = await bcrypt.hash(password, 10);
-  const newUser = await prisma.user.create({
-    data: {
-      email,
-      password: hashedPassword,
-      name,
-      role: "USER",
-    },
+  const newUser = await userRepository.create({
+    email,
+    password: hashedPassword,
+    name,
+    role: "USER",
   });
   return newUser;
 };
 
 const loginUser = async (email, password) => {
-  const user = await prisma.user.findUnique({ where: { email } });
+  const user = await userRepository.findByEmail(email);
   if (!user) {
     throw new Error("Invalid email or password");
   }
