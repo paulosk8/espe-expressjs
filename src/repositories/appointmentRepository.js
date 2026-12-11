@@ -35,6 +35,10 @@ const findConflict = ({ date, timeBlockId, excludeId }) =>
 const countBySpecialty = (specialtyId) =>
   prisma.appointment.count({ where: { specialtyId } });
 
+// Citas de varias especialidades en UNA consulta (IN): para borrar por área
+const countBySpecialties = (specialtyIds) =>
+  prisma.appointment.count({ where: { specialtyId: { in: specialtyIds } } });
+
 const create = (data) => prisma.appointment.create({ data });
 
 const update = (id, data) =>
@@ -49,6 +53,7 @@ module.exports = {
   findAllWithDetails,
   findConflict,
   countBySpecialty,
+  countBySpecialties,
   create,
   update,
   remove,

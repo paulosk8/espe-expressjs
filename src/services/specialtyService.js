@@ -61,9 +61,25 @@ const deleteSpecialtyService = async (id) => {
   return deleted;
 };
 
+// Mismas reglas que deleteSpecialtyService, pero para todas las especialidades del área
 const deleteByAreaService = async (area) => {
   checkArea(area);
-  return specialtyRepository.deleteByArea(area);
+  const specialties = await specialtyRepository.search({ area }, "_id");
+  const ids = specialties.map((s) => s._id.toString()); // en Postgres specialtyId es String
+  if (ids.length === 0) return { acknowledged: true, deletedCount: 0 };
+
+  const inUse = await appointmentRepository.countBySpecialties(ids);
+  if (inUse > 0) {
+    throw Object.assign(
+      new Error(
+        `No se puede eliminar el área ${area}: sus especialidades tienen ${inUse} citas asociadas`,
+      ),
+      { statusCode: 409 },
+    );
+  }
+  const result = await specialtyRepository.deleteByArea(area);
+  await reviewRepository.deleteBySpecialties(ids);
+  return result;
 };
 
 module.exports = {

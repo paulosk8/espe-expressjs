@@ -17,9 +17,14 @@ const findBySpecialty = (specialtyId, fields = "-__v") =>
 const deleteBySpecialty = (specialtyId) =>
   Review.deleteMany({ specialty: specialtyId });
 
+// Igual, pero para varias especialidades a la vez (borrado por área)
+const deleteBySpecialties = (specialtyIds) =>
+  Review.deleteMany({ specialty: { $in: specialtyIds } });
+
 module.exports = {
   create,
   findByAppointment,
   findBySpecialty,
   deleteBySpecialty,
+  deleteBySpecialties,
 };
