@@ -49,6 +49,11 @@ const specialtySchema = new mongoose.Schema({
     type: String,
     validate: [isEmail, "El correo de contacto no es válido"],
   },
+  // Notas internas: no se devuelven por defecto; se piden con select("+internalNotes")
+  internalNotes: {
+    type: String,
+    select: false,
+  },
   createdAt: Date,
   slug: {
     type: String,
