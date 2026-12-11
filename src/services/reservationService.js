@@ -26,6 +26,7 @@ exports.getReservation = (id) => {
 };
 
 exports.updateReservation = async (id, data) => {
+  await checkSpecialty(data.specialtyId);
   const conflict = await appointmentRepository.findConflict({
     date: data.date,
     timeBlockId: data.timeBlockId,

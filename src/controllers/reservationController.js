@@ -28,10 +28,10 @@ exports.getReservation = async (req, res) => {
 
 exports.updateReservation = async (req, res) => {
   try {
-    const { date, timeBlockId } = req.body;
+    const { date, timeBlockId, specialtyId } = req.body;
     const reservation = await reservationService.updateReservation(
       req.params.id,
-      { date, timeBlockId },
+      { date, timeBlockId, specialtyId },
     );
     if (!reservation) {
       return res.status(404).json({ error: "Reservation not found" });
