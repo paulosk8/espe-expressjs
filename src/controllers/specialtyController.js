@@ -8,6 +8,8 @@ const {
 } = require("../services/specialtyService");
 
 const handleError = (res, error) => {
+  if (error.statusCode)
+    return res.status(error.statusCode).json({ error: error.message });
   if (error.name === "ValidationError") {
     const errors = Object.values(error.errors).map((err) => err.message);
     return res.status(400).json({ error: "Datos inválidos", errors });
