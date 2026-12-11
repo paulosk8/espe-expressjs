@@ -67,7 +67,7 @@ const deleteSpecialty = async (req, res) => {
     const specialty = await deleteSpecialtyService(req.params.id);
     if (!specialty)
       return res.status(404).json({ error: "Error registro no encontrado" });
-    res.json(specialty);
+    res.json(specialty.toJSON({ virtuals: true }));
   } catch (error) {
     handleError(res, error);
   }
