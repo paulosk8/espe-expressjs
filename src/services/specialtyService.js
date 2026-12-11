@@ -9,8 +9,7 @@ const UPDATABLE_FIELDS = [
   "area",
   "durationMinutes",
   "contactEmail",
-  "info",
-  "label",
+  "label", // virtual con setter: reparte "ABC-01 - Nombre" en code y name
 ];
 
 // 400 si el área no está en el enum del modelo (evita respuestas vacías engañosas)
